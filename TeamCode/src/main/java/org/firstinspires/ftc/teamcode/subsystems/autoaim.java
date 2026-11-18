@@ -1,11 +1,19 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+import static java.lang.Runtime.getRuntime;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.Range;
 
-@TeleOp
-public class autoaim extends OpMode {
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
+
+public class autoaim {
+    private Telemetry telemetry;
 
     private final MecanumDrive drive = new MecanumDrive();
     private final AprilBoy april = new AprilBoy();
@@ -22,27 +30,29 @@ public class autoaim extends OpMode {
     double[] stepSizes = {1.0, 0.1, 0.01, 0.001, 0.0001};
     int stepIndex =1;
 
-    @Override
-    public void init() {
-        april.init();
+
+    public void init(HardwareMap hardwareMap, Telemetry telemetry) {
+        this.telemetry = telemetry;
+        april.init(hardwareMap);
         drive.init(hardwareMap);
         telemetry.addLine("initialized");
     }
 
-    @Override
+
     public void start() {
-        curlTime = getRuntime();
+        curlTime = System.nanoTime() / 1e9;
+        april.start();
     }
 
-    @Override
-    public void loop() {
+
+    public void loop(Gamepad gamepad1) {
 //---------drive inputs-------
         forward = -gamepad1.left_stick_y;
         strafe = -gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
         april.update();
         double tx = april.getTx();
-        if (gamepad1.left_trigger > 0.3) {
+
             if (april.isValid()) {
                 error =  goalx -tx;
                 if (Math.abs(error) < angletolerance) {
@@ -50,7 +60,7 @@ public class autoaim extends OpMode {
                 } else {
                     double pTerm = error * kP;
 
-                    curlTime =getRuntime();
+                    curlTime =System.nanoTime() / 1e9;
 
 
                     double dT = curlTime - lastTime;
@@ -61,13 +71,10 @@ public class autoaim extends OpMode {
                     lastTime = curlTime;
                 }
             } else {
-                lastTime =getRuntime();
+                lastTime =System.nanoTime() / 1e9;
                 lastError = 0;
             }
-        } else {
-            lastError =0;
-            lastTime =getRuntime();
-        }
+
     //drive
         drive.driveRobotRelative(forward, strafe, rotate );
 
@@ -96,9 +103,9 @@ public class autoaim extends OpMode {
 
         // ---------------- TELEMETRY ----------------
         if (april.isValid()) {
-            if (gamepad1.left_trigger > 0.3) {
+
                 telemetry.addLine("AUTO ALIGN");
-            }
+
 
 
             telemetry.addData("Error", error);

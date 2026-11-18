@@ -5,13 +5,14 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 import com.seattlesolvers.solverslib.util.Timing;
 
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
+import org.firstinspires.ftc.teamcode.subsystems.autoaim;
+import org.firstinspires.ftc.teamcode.subsystems.autoaim2;
 import org.firstinspires.ftc.teamcode.test.InternalPid;
 
 import java.util.concurrent.TimeUnit;
@@ -25,12 +26,17 @@ public class MecanumExample extends OpMode {
     public DcMotorEx flywheel;
     public DcMotorEx flywheelNectar;
     public ServoEx pollenGate;
+    public ServoEx nectarGate;
     public int flywheelTargetVel = 0;
-    public int nectarTragetVel = 0;
-    private Timing.Timer gateTimer = new Timing.Timer(2000, TimeUnit.MILLISECONDS);
+    public int nectarTargetVel = 0;
+    private Timing.Timer pollengateTimer = new Timing.Timer(2000, TimeUnit.MILLISECONDS);
+    private Timing.Timer nectargateTimer = new Timing.Timer(2000, TimeUnit.MILLISECONDS);
 
 
     InternalPid internalPid = new InternalPid();
+    autoaim aim = new autoaim();
+    autoaim2 aim2 = new autoaim2();
+    boolean autoAimEnabled = false;
     double forward, strafe, rotate;
 
 
@@ -39,14 +45,15 @@ public class MecanumExample extends OpMode {
 
         drive.init(hardwareMap);
         intake.init(hardwareMap);
+        aim2.init(hardwareMap,telemetry);
         flywheel = hardwareMap.get(DcMotorEx.class,"flywheel");
         flywheel.setDirection(DcMotorEx.Direction.REVERSE);
-      //  flywheelNectar = hardwareMap.get(DcMotorEx.class,"flywheelNectar");
-
+        flywheelNectar = hardwareMap.get(DcMotorEx.class,"flywheelNectar");
+        nectarGate = new ServoEx(hardwareMap, "nectarGate");
 
         pollenGate = new ServoEx(hardwareMap, "pollenGate");
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-      //flywheelNectar.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+      flywheelNectar.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         //PIDFCoefficients trialPIDF = new PIDFCoefficients(0.1, 0.2, 0.001, 12);
        // PIDFCoefficients nectarPIDF = new PIDFCoefficients(.1, .2, .001, 12);
 
@@ -57,19 +64,35 @@ public class MecanumExample extends OpMode {
     @Override
     public void start() {
 //hi
+        aim2.start();
     }
 
     @Override
     public void loop() {
-        flywheelTargetVel = Range.clip(flywheelTargetVel, 0, 1900);
-//        telemetry.addData("Target Velocity:", targetVel);
-//        telemetry.addData("Actual Velocity:", flywheel.getVelocity());
+        flywheelTargetVel = Range.clip(flywheelTargetVel, 0, 1800);
+        nectarTargetVel = Range.clip(nectarTargetVel, 0, 1700);
+//
+        if (gamepad1.yWasPressed()) {
+            autoAimEnabled = !autoAimEnabled;
+            if (autoAimEnabled) aim2.onEnable();
+        }
+        telemetry.addData("AUTO AIM", autoAimEnabled ? "ON" : "OFF");
+
         forward = -gamepad1.left_stick_y;
-        strafe = gamepad1.left_stick_x;
-        rotate = gamepad1.right_stick_x;
+        strafe  = gamepad1.left_stick_x;
+        rotate  = gamepad1.right_stick_x;
+
+        if (autoAimEnabled) {
+            rotate = aim2.calculateRotate(rotate);
+
+        }
         drive.driveRobotRelative(forward, strafe, rotate);
+
+        aim2.tune(gamepad2);
+
+        aim2.debug();
         flywheel.setVelocity(flywheelTargetVel);
-//        flywheelNectar.setVelocity(nectarTargetVel);
+        flywheelNectar.setVelocity(nectarTargetVel);
         if (gamepad1.right_trigger > 0.1) {
             intake.setPower(1);
         } else if (gamepad1.left_trigger > 0.1) {
@@ -78,20 +101,35 @@ public class MecanumExample extends OpMode {
             intake.setPower(0);
         }
         if (gamepad1.dpadUpWasPressed()){
-           flywheelTargetVel = flywheelTargetVel + 1900;
+           flywheelTargetVel = flywheelTargetVel + 1800;
         }
         if (gamepad1.dpadDownWasPressed()){
-            flywheelTargetVel = flywheelTargetVel - 1900;
+            flywheelTargetVel = flywheelTargetVel - 1800;
+        }
+        if (gamepad1.dpadRightWasPressed()){
+            nectarTargetVel = nectarTargetVel + 1850;
+        }
+        if (gamepad1.dpadLeftWasPressed()){
+            nectarTargetVel = nectarTargetVel - 1850;
         }
         if (gamepad1.aWasPressed()) {
             pollenGate.set(1.0);
-            gateTimer.start();
+            pollengateTimer.start();
         }
-        if (gateTimer.done() && pollenGate.get() != 0) {
+        if (pollengateTimer.done() && pollenGate.get() != 0) {
             pollenGate.set(.5);
         }
-      telemetry.addData("actual velocity", flywheelTargetVel);
+        if (gamepad1.bWasPressed()) {
+            nectarGate.set(1.2);
+            nectargateTimer.start();
+        }
+        if (nectargateTimer.done() && nectarGate.get() != 0) {
+            nectarGate.set(.6);
+        }
+      telemetry.addData("targetvel", flywheelTargetVel);
         telemetry.addData("flywheel velo",flywheel.getVelocity());
+        telemetry.addData("Target Velocity:", nectarTargetVel);
+        telemetry.addData("Actual Velocity:", flywheelNectar.getVelocity());
 
 
     }

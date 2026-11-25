@@ -10,7 +10,7 @@ public class autoaim2{
     private Telemetry telemetry;
     private final AprilBoy april = new AprilBoy();
 
-    double kP = 0.015, kD = 0.0;
+    double kP = 0.012, kD = 0.0005;
     double goalx = 0, angletolerance = 0.3;
     double error = 0, lastError = 0, lastTime = 0;
     double searchPower = 0.15;     // slow enough that the Limelight can catch a tag
@@ -35,7 +35,7 @@ public class autoaim2{
         lastTime = System.nanoTime() / 1e9;
     }
 
-    /** Pass in the driver's rotate value; returns the rotate to actually use. */
+
     public double calculateRotate(double manualRotate) {
         april.update();
 

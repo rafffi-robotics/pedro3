@@ -24,7 +24,7 @@ public class AprilBoy  {
     public void init(HardwareMap hardwareMap) {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(8);
-        limelight.setPollRateHz(100);
+
         //imu = hardwareMap.get(IMU.class, "IMU");
         RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.FORWARD,
                 RevHubOrientationOnRobot.UsbFacingDirection.UP);
@@ -34,6 +34,7 @@ public class AprilBoy  {
 
     public void start() {
         limelight.start();
+        limelight.pipelineSwitch(8);
     }
 
 

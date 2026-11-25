@@ -31,6 +31,7 @@ public class MecanumExample extends OpMode {
     public int nectarTargetVel = 0;
     private Timing.Timer pollengateTimer = new Timing.Timer(2000, TimeUnit.MILLISECONDS);
     private Timing.Timer nectargateTimer = new Timing.Timer(2000, TimeUnit.MILLISECONDS);
+    private double pollentuner = 0;
 
 
     InternalPid internalPid = new InternalPid();
@@ -113,12 +114,14 @@ public class MecanumExample extends OpMode {
             nectarTargetVel = nectarTargetVel - 1850;
         }
         if (gamepad1.aWasPressed()) {
-            pollenGate.set(1.0);
+            pollenGate.set(.3);
             pollengateTimer.start();
         }
         if (pollengateTimer.done() && pollenGate.get() != 0) {
-            pollenGate.set(.5);
+            pollenGate.set(.6);
+            autoAimEnabled = false;
         }
+
         if (gamepad1.bWasPressed()) {
             nectarGate.set(1.2);
             nectargateTimer.start();

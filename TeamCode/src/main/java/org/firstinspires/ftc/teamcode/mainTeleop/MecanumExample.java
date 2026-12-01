@@ -5,10 +5,10 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 import com.seattlesolvers.solverslib.util.Timing;
-
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.MecanumDrive;
 import org.firstinspires.ftc.teamcode.subsystems.autoaim;
@@ -55,11 +55,17 @@ public class MecanumExample extends OpMode {
         pollenGate = new ServoEx(hardwareMap, "pollenGate");
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
       flywheelNectar.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        //PIDFCoefficients trialPIDF = new PIDFCoefficients(0.1, 0.2, 0.001, 12);
+        PIDFCoefficients trialPIDF = new PIDFCoefficients(10, 0, 0.001, 20);
        // PIDFCoefficients nectarPIDF = new PIDFCoefficients(.1, .2, .001, 12);
-
-       // flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, new PIDFCoefficients());
+// p is 10 i maybe 0 d 0.001
+       flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, trialPIDF);
        // flywheelNectar.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, nectarPIDF);
+        PIDFCoefficients c = flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        telemetry.addData("P", c.p);
+        telemetry.addData("I", c.i);
+        telemetry.addData("D", c.d);
+        telemetry.addData("F", c.f);
     }
 
     @Override
@@ -102,24 +108,25 @@ public class MecanumExample extends OpMode {
             intake.setPower(0);
         }
         if (gamepad1.dpadUpWasPressed()){
-           flywheelTargetVel = flywheelTargetVel + 1800;
+           flywheelTargetVel = flywheelTargetVel + 10;
         }
         if (gamepad1.dpadDownWasPressed()){
-            flywheelTargetVel = flywheelTargetVel - 1800;
+            flywheelTargetVel = flywheelTargetVel - 10;
         }
         if (gamepad1.dpadRightWasPressed()){
-            nectarTargetVel = nectarTargetVel + 1850;
+            nectarTargetVel = nectarTargetVel + 10;
         }
         if (gamepad1.dpadLeftWasPressed()){
-            nectarTargetVel = nectarTargetVel - 1850;
+            nectarTargetVel = nectarTargetVel - 10;
         }
         if (gamepad1.aWasPressed()) {
-            pollenGate.set(.3);
+            pollenGate.set(.1);
             pollengateTimer.start();
+            autoAimEnabled = false;
         }
         if (pollengateTimer.done() && pollenGate.get() != 0) {
-            pollenGate.set(.6);
-            autoAimEnabled = false;
+            pollenGate.set(.2);
+
         }
 
         if (gamepad1.bWasPressed()) {
@@ -129,6 +136,8 @@ public class MecanumExample extends OpMode {
         if (nectargateTimer.done() && nectarGate.get() != 0) {
             nectarGate.set(.6);
         }
+
+
       telemetry.addData("targetvel", flywheelTargetVel);
         telemetry.addData("flywheel velo",flywheel.getVelocity());
         telemetry.addData("Target Velocity:", nectarTargetVel);

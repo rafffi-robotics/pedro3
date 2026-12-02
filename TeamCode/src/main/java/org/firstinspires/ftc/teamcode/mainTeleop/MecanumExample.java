@@ -46,20 +46,20 @@ public class MecanumExample extends OpMode {
 
         drive.init(hardwareMap);
         intake.init(hardwareMap);
-        aim2.init(hardwareMap,telemetry);
-        flywheel = hardwareMap.get(DcMotorEx.class,"flywheel");
+        aim2.init(hardwareMap, telemetry);
+        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
         flywheel.setDirection(DcMotorEx.Direction.REVERSE);
-        flywheelNectar = hardwareMap.get(DcMotorEx.class,"flywheelNectar");
+        flywheelNectar = hardwareMap.get(DcMotorEx.class, "flywheelNectar");
         nectarGate = new ServoEx(hardwareMap, "nectarGate");
 
         pollenGate = new ServoEx(hardwareMap, "pollenGate");
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-      flywheelNectar.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        PIDFCoefficients trialPIDF = new PIDFCoefficients(10, 0, 0.001, 20);
-       // PIDFCoefficients nectarPIDF = new PIDFCoefficients(.1, .2, .001, 12);
+        flywheelNectar.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+         PIDFCoefficients trialPIDF = new PIDFCoefficients(1, 0, 0.000, 11.7);
+        // PIDFCoefficients nectarPIDF = new PIDFCoefficients(.1, .2, .001, 12);
 // p is 10 i maybe 0 d 0.001
-       flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, trialPIDF);
-       // flywheelNectar.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, nectarPIDF);
+         flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, trialPIDF);
+        // flywheelNectar.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, nectarPIDF);
         PIDFCoefficients c = flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
 
         telemetry.addData("P", c.p);
@@ -86,8 +86,8 @@ public class MecanumExample extends OpMode {
         telemetry.addData("AUTO AIM", autoAimEnabled ? "ON" : "OFF");
 
         forward = -gamepad1.left_stick_y;
-        strafe  = gamepad1.left_stick_x;
-        rotate  = gamepad1.right_stick_x;
+        strafe = gamepad1.left_stick_x;
+        rotate = gamepad1.right_stick_x;
 
         if (autoAimEnabled) {
             rotate = aim2.calculateRotate(rotate);
@@ -107,25 +107,25 @@ public class MecanumExample extends OpMode {
         } else {
             intake.setPower(0);
         }
-        if (gamepad1.dpadUpWasPressed()){
-           flywheelTargetVel = flywheelTargetVel + 10;
+        if (gamepad1.dpadUpWasPressed()) {
+            flywheelTargetVel = flywheelTargetVel + 10;
         }
-        if (gamepad1.dpadDownWasPressed()){
+        if (gamepad1.dpadDownWasPressed()) {
             flywheelTargetVel = flywheelTargetVel - 10;
         }
-        if (gamepad1.dpadRightWasPressed()){
+        if (gamepad1.dpadRightWasPressed()) {
             nectarTargetVel = nectarTargetVel + 10;
         }
-        if (gamepad1.dpadLeftWasPressed()){
+        if (gamepad1.dpadLeftWasPressed()) {
             nectarTargetVel = nectarTargetVel - 10;
         }
         if (gamepad1.aWasPressed()) {
-            pollenGate.set(.1);
+            pollenGate.set(.2);
             pollengateTimer.start();
             autoAimEnabled = false;
         }
         if (pollengateTimer.done() && pollenGate.get() != 0) {
-            pollenGate.set(.2);
+            pollenGate.set(.1);
 
         }
 
@@ -138,14 +138,21 @@ public class MecanumExample extends OpMode {
         }
 
 
-      telemetry.addData("targetvel", flywheelTargetVel);
-        telemetry.addData("flywheel velo",flywheel.getVelocity());
+        telemetry.addData("targetvel", flywheelTargetVel);
+        telemetry.addData("flywheel velo", flywheel.getVelocity());
         telemetry.addData("Target Velocity:", nectarTargetVel);
         telemetry.addData("Actual Velocity:", flywheelNectar.getVelocity());
+        PIDFCoefficients c = flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        telemetry.addData("P", c.p);
+        telemetry.addData("I", c.i);
+        telemetry.addData("D", c.d);
+        telemetry.addData("F", c.f);
+    }
 
 
     }
 
-}
+
 
 

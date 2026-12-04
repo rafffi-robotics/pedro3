@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -17,16 +16,17 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
-@Autonomous(name = "gardenred", group = "Autonomous")
-public class OneTipGardenIntake extends LinearOpMode {
+@Autonomous(name = "gardenblue", group = "Autonomous")
+public class OneTipGardenIntakeBlue extends LinearOpMode {
 
     private Follower follower;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(141.5/2);
 
 
     private final Pose start = poseFactory.of(47.6917, 9.8693, 270);
@@ -43,10 +43,15 @@ public class OneTipGardenIntake extends LinearOpMode {
     private DcMotorEx flywheel;
     private ServoEx pollenGate;
     private final Intake intake = new Intake();
-    private static final int FLYWHEEL_VEL = 1700;
+    private static final int FLYWHEEL_VEL = 1630;
+
 
     private void shootPreload() {
-        flywheel.setVelocity(FLYWHEEL_VEL);
+        if (flywheel.getVelocity()< FLYWHEEL_VEL -50 ) {
+
+            flywheel.setVelocity(FLYWHEEL_VEL +120 );}
+        else
+        { flywheel.setVelocity(FLYWHEEL_VEL);}
 
         long t0 = System.currentTimeMillis();
         while (opModeIsActive()
@@ -56,11 +61,11 @@ public class OneTipGardenIntake extends LinearOpMode {
             telemetry.update();
         }
 
-        pollenGate.set(0.3);
+        pollenGate.set(0.2);
 
         sleep(2000);
 
-        pollenGate.set(0.6);
+        pollenGate.set(0.1);
 
         flywheel.setVelocity(0);
     }
@@ -69,11 +74,11 @@ public class OneTipGardenIntake extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                 // intake on as path2 starts
+                // intake on as path2 starts
                 follow(follower, path2()),
                 instant(() -> intake.setPower(1)),
-                                       // sit still, still intaking
-                  // intake off
+                // sit still, still intaking
+                // intake off
                 follow(follower, path3()),
                 waitMs(1000),
                 instant(() -> intake.setPower(0)),
@@ -92,7 +97,10 @@ public class OneTipGardenIntake extends LinearOpMode {
         flywheel.setDirection(DcMotorEx.Direction.REVERSE);
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         pollenGate = new ServoEx(hardwareMap, "pollenGate");
-        pollenGate.set(0.6);
+        PIDFCoefficients c = new PIDFCoefficients(36.2012, 0, .1, 13);
+        PIDFCoefficients trialPIDF = new PIDFCoefficients(c.p, c.i, c.d, c.f);
+        flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, trialPIDF);
+        pollenGate.set(0.1);
 
         waitForStart();
         shootPreload();

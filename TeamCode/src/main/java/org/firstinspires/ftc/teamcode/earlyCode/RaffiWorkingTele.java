@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.earlyCode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 @TeleOp
+@Disabled
 public class RaffiWorkingTele extends OpMode {
     private DcMotor leftMotor;
     private DcMotor rightMotor;

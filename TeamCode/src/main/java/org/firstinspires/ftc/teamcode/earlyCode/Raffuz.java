@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 @TeleOp(name="Raffuz OpMode", group="TeleOp")
 @Disabled
+@Deprecated
 public class Raffuz extends OpMode {
     DcMotor frontLeftDrive;
     DcMotor frontRightDrive;

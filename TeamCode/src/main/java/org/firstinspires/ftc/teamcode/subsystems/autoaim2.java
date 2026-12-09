@@ -10,8 +10,8 @@ public class autoaim2{
     private Telemetry telemetry;
     private final AprilBoy april = new AprilBoy();
 
-    double kP = 0.0125, kD = 0;
-    double goalx = 0, angletolerance = 0.3;
+    double kP = 0.0035, kD = 0;
+    double goalx = 9.5, angletolerance = 0.3;
     double error = 0, lastError = 0, lastTime = 0;
     double searchPower = 0.15;     // slow enough that the Limelight can catch a tag
     int searchDir = 1;             // +1 or -1; which way to spin while searching
@@ -25,8 +25,12 @@ public class autoaim2{
         april.init(hardwareMap);
     }
 
-    public void start() {
-        april.start();
+    public void startblue() {
+        april.startblue();
+        reset();
+    }
+    public void startred() {
+        april.startred();
         reset();
     }
 
@@ -49,7 +53,7 @@ public class autoaim2{
                 return searchPower * dir;
         }
 
-        error = april.getTx() - goalx;      // flip to (goalx - tx) if it turns away
+        error =  april.getTx()- goalx;      // flip to (goalx - tx) if it turns away
 
 
         lastTxSign = Math.signum(error);   // remember which side the tag was on
@@ -83,5 +87,6 @@ public class autoaim2{
         telemetry.addData("kP", "%.5f (GP2 D-Pad L/R)", kP);
         telemetry.addData("kD", "%.5f (GP2 D-Pad U/D)", kD);
         telemetry.addData("Step", "%.5f (GP2 B)", stepSizes[stepIndex]);
+
     }
 }

@@ -43,13 +43,13 @@ public class OneTipGardenIntakeRed extends LinearOpMode {
     private DcMotorEx flywheel;
     private ServoEx pollenGate;
     private final Intake intake = new Intake();
-    private static final int FLYWHEEL_VEL = 1630;
+    private static final int FLYWHEEL_VEL = 1580;
 
 
     private void shootPreload() {
         if (flywheel.getVelocity() < FLYWHEEL_VEL -50 ) {
 
-            flywheel.setVelocity(FLYWHEEL_VEL +120 );}
+            flywheel.setVelocity(FLYWHEEL_VEL +110);}
         else
         { flywheel.setVelocity(FLYWHEEL_VEL);}
 

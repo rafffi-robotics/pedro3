@@ -27,7 +27,7 @@ public class OneTipGardenIntakeBlue extends LinearOpMode {
 
     private Follower follower;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(141.5/2);
+    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
 
     private final Pose start = poseFactory.of(47.6917, 9.8693, 270);
@@ -44,13 +44,13 @@ public class OneTipGardenIntakeBlue extends LinearOpMode {
     private DcMotorEx flywheel;
     private ServoEx pollenGate;
     private final Intake intake = new Intake();
-    private static final int FLYWHEEL_VEL = 1630;
+    private static final int FLYWHEEL_VEL = 1580;
 
 
     private void shootPreload() {
         if (flywheel.getVelocity()< FLYWHEEL_VEL -50 ) {
 
-            flywheel.setVelocity(FLYWHEEL_VEL +120 );}
+            flywheel.setVelocity(FLYWHEEL_VEL +110 );}
         else
         { flywheel.setVelocity(FLYWHEEL_VEL);}
 

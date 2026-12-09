@@ -41,7 +41,7 @@ public class autoaim {
 
     public void start() {
         curlTime = System.nanoTime() / 1e9;
-        april.start();
+        april.startred();
     }
 
 

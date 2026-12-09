@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -23,7 +24,7 @@ public class AprilBoy  {
 
     public void init(HardwareMap hardwareMap) {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.pipelineSwitch(8);
+
 
         //imu = hardwareMap.get(IMU.class, "IMU");
         RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.FORWARD,
@@ -32,9 +33,13 @@ public class AprilBoy  {
     }
 
 
-    public void start() {
+    public void startblue() {
         limelight.start();
-        limelight.pipelineSwitch(8);
+        limelight.pipelineSwitch(1);
+    }
+    public void startred() {
+        limelight.start();
+        limelight.pipelineSwitch(7);
     }
 
 
@@ -43,17 +48,25 @@ public class AprilBoy  {
 //            limelight.updateRobotOrientation(orientation.getYaw());
         LLResult llResult = limelight.getLatestResult();
         if (llResult != null && llResult.isValid()) {
-            Pose3D botpose = llResult.getBotpose();
-            tx = llResult.getTx();
+
+                    Pose3D botpose = llResult.getBotpose();
+                    tx = llResult.getTx();
+
+
 
 
         }
+
     }
 
     public void update() {
         latest = limelight.getLatestResult();
         if (latest != null && latest.isValid() && latest.getStaleness() < 100) {
+
             tx = latest.getTx();
+
+
+
         }
 
     }

@@ -104,7 +104,7 @@ public class WolcotTeleopBlue extends OpMode {
 //        aim2.tune(gamepad2);
 
 //        aim2.debug();
-        flywheel.setVelocity(flywheelTargetVel);
+        flywheel.setVelocity(flywheelTargetVel);//yess
         flywheelNectar.setVelocity(nectarTargetVel);
         if (gamepad1.right_trigger > 0.1) {
             intake.setPower(1);

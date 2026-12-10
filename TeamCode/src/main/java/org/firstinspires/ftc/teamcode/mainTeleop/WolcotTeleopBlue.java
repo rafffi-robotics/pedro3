@@ -37,8 +37,6 @@ public class WolcotTeleopBlue extends OpMode {
 
 
 
-    InternalPid internalPid = new InternalPid();
-    autoaim aim = new autoaim();
     autoaim2 aim2 = new autoaim2();
     boolean autoAimEnabled = false;
     double forward, strafe, rotate;

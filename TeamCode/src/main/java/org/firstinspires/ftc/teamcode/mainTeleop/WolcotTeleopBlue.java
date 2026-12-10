@@ -36,7 +36,7 @@ public class WolcotTeleopBlue extends OpMode {
     private double pollentuner = 0;
 
 
-
+//whyyy
     autoaim2 aim2 = new autoaim2();
     boolean autoAimEnabled = false;
     double forward, strafe, rotate;

@@ -48,11 +48,7 @@ public class OneTipGardenIntakeBlue extends LinearOpMode {
 
 
     private void shootPreload() {
-        if (flywheel.getVelocity()< FLYWHEEL_VEL -50 ) {
-
-            flywheel.setVelocity(FLYWHEEL_VEL +110 );}
-        else
-        { flywheel.setVelocity(FLYWHEEL_VEL);}
+         flywheel.setVelocity(FLYWHEEL_VEL);
 
         long t0 = System.currentTimeMillis();
         while (opModeIsActive()
@@ -98,7 +94,7 @@ public class OneTipGardenIntakeBlue extends LinearOpMode {
         flywheel.setDirection(DcMotorEx.Direction.REVERSE);
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         pollenGate = new ServoEx(hardwareMap, "pollenGate");
-        PIDFCoefficients c = new PIDFCoefficients(36.2012, 0, .1, 13);
+        PIDFCoefficients c = new PIDFCoefficients(100.2012, 0, .1, 13);
         PIDFCoefficients trialPIDF = new PIDFCoefficients(c.p, c.i, c.d, c.f);
         flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, trialPIDF);
         pollenGate.set(0.1);

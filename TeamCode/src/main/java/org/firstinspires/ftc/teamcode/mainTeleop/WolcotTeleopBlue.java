@@ -99,9 +99,9 @@ public class WolcotTeleopBlue extends OpMode {
         }
         drive.driveRobotRelative(forward, strafe, rotate);
 
-//        aim2.tune(gamepad2);
+        aim2.tune(gamepad2);
 
-//        aim2.debug();
+       aim2.debug();
         flywheel.setVelocity(flywheelTargetVel);//yess
         flywheelNectar.setVelocity(nectarTargetVel);
         if (gamepad1.right_trigger > 0.1) {
@@ -143,24 +143,24 @@ public class WolcotTeleopBlue extends OpMode {
 // PIDF TUNING
         PIDFCoefficients c = flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        if (gamepad2.dpadUpWasPressed()){
-            c.p += .1;
-        }
-        if (gamepad2.dpadDownWasPressed()){
-            c.p-= .1;
-        }
-        if(gamepad2.dpadRightWasPressed()){
-            c.f+=.1;
-        }
-        if(gamepad2.dpadLeftWasPressed()){
-            c.f-=.1;
-        }
-        if(gamepad2.rightBumperWasPressed()){
-            c.d+=.1;
-        }
-        if(gamepad2.leftBumperWasPressed()){
-            c.d-=.1;
-        }
+//        if (gamepad2.dpadUpWasPressed()){
+//            c.p += .1;
+//        }
+//        if (gamepad2.dpadDownWasPressed()){
+//            c.p-= .1;
+//        }
+//        if(gamepad2.dpadRightWasPressed()){
+//            c.f+=.1;
+//        }
+//        if(gamepad2.dpadLeftWasPressed()){
+//            c.f-=.1;
+//        }
+//        if(gamepad2.rightBumperWasPressed()){
+//            c.d+=.1;
+//        }
+//        if(gamepad2.leftBumperWasPressed()){
+//            c.d-=.1;
+//        }
         flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, c);
 
         telemetry.addData("targetvel", flywheelTargetVel);

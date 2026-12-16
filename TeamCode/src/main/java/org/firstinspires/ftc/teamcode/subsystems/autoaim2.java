@@ -10,8 +10,8 @@ public class autoaim2{
     private Telemetry telemetry;
     private final AprilBoy april = new AprilBoy();
 
-    double kP = 0.0017, kD = 0;
-    double goalx = 9.5, angletolerance = 0.3;
+    double kP = 0.00144, kD = 0.0001;
+    double goalx = 8.5, angletolerance = 0.3;
     double error = 0, lastError = 0, lastTime = 0;
     double searchPower = 0.15;     // slow enough that the Limelight can catch a tag
     int searchDir = 1;             // +1 or -1; which way to spin while searching

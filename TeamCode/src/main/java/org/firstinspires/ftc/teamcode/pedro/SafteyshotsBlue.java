@@ -23,32 +23,49 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
-@Autonomous(name = "psrtnersuto", group = "Autonomous")
-public class partnerAuto extends LinearOpMode {
+@Autonomous(name = "safteyshotsblue", group = "Autonomous")
+public class SafteyshotsBlue extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(61, 133.5, 90);
-    private final Pose path1 = poseFactory.of(60.985, 119.0826, 90);
-    private final Pose point2 = poseFactory.of(6.1858, 111.0131, 9);
-
+    private final Pose start = poseFactory.of(48.75, 8.75, 270);
+    private final Pose path1 = poseFactory.of(47.75, 35.75, 180);
+    private final Pose point2Start = poseFactory.of(47.75, 35.75, 270);
+    private final Pose point2 = poseFactory.of(8.75, 11.75, 270);
+    private final Pose point2Control1 = poseFactory.of(24.75, 47.75, 0);
+    private final Pose point3 = poseFactory.of(49.75, 8.75, 270);
+    private final Pose point4Start = poseFactory.of(49.75, 8.75, 270);
+    private final Pose point4 = poseFactory.of(5.75, 101.75, 270);
 
     private DcMotorEx flywheel;
     private ServoEx pollenGate;
     private final Intake intake = new Intake();
     private static final int FLYWHEEL_VEL = 1580;
 
-
     // Autonomous routine
-    public Command autoRoutine() {
-        return sequential(
-                shootPreload(),
-                follow(follower, path1()),
-                follow(follower,path2())
-        );
-    }
+//    private Command shootPreload() {
+//        return sequential();
+//        flywheel.setVelocity(FLYWHEEL_VEL);
+//
+//        long t0 = System.currentTimeMillis();
+//        while (opModeIsActive()
+//                && System.currentTimeMillis() - t0 < 3000
+//                && Math.abs(flywheel.getVelocity()) < FLYWHEEL_VEL - 50) {
+//            telemetry.addData("flywheel", flywheel.getVelocity());
+//            telemetry.update();
+//        }
+
+//        pollenGate.set(0.2);
+//
+//        sleep(2000);
+//
+//        pollenGate.set(0.1);
+//
+//        flywheel.setVelocity(0);
+//    }
+
     private Command shootPreload() {
         return sequential(
                 instant(() -> flywheel.setVelocity(FLYWHEEL_VEL)),
@@ -65,6 +82,21 @@ public class partnerAuto extends LinearOpMode {
                 })
         );
     }
+    public Command autoRoutine() {
+        return sequential(
+                shootPreload(),
+                waitMs(4000),
+                follow(follower, path1()),
+                follow(follower, path2()),
+                instant(() -> intake.setPower(1)),
+                waitMs(1000),
+                follow(follower, path3()),
+                shootPreload(),
+                waitMs(6000),
+                follow(follower, path4())
+        );
+    }
+
     @Override
     public void runOpMode() {
         Scheduler.reset();
@@ -80,11 +112,9 @@ public class partnerAuto extends LinearOpMode {
         PIDFCoefficients trialPIDF = new PIDFCoefficients(c.p, c.i, c.d, c.f);
         flywheel.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, trialPIDF);
         pollenGate.set(0.1);
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
 
         waitForStart();
+
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
@@ -105,10 +135,31 @@ public class partnerAuto extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).constant(path1);
+        return Paths.line(start, path1).linear(start, path1);
     }
 
     public Path path2() {
-        return Paths.line(path1, point2).constant(point2);
+        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+    }
+
+    public Path path3() {
+        return Paths.line(point2, point3).constant(point3);
+    }
+
+    public Path path4() {
+        return Paths.line(point4Start, point4).linear(point4Start, point4);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+

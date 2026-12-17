@@ -10,7 +10,7 @@ public class autoaim2{
     private Telemetry telemetry;
     private final AprilBoy april = new AprilBoy();
 
-    double kP = 0.00144, kD = 0.0001;
+    double kP = 0.0044, kD = 0.0001;
     double goalx = 8.5, angletolerance = 0.3;
     double error = 0, lastError = 0, lastTime = 0;
     double searchPower = 0.15;     // slow enough that the Limelight can catch a tag
@@ -76,7 +76,7 @@ public class autoaim2{
         lastTxSign = 0;
     }
     public void debug() { april.debug(telemetry); }
-    /** Call every loop with gamepad2 so it doesn't steal gamepad1 presses. */
+
     public void tune(Gamepad pad) {
         if (pad.bWasPressed()) stepIndex = (stepIndex + 1) % stepSizes.length;
         if (pad.dpadLeftWasPressed())  kP = Math.max(0, kP - stepSizes[stepIndex]);

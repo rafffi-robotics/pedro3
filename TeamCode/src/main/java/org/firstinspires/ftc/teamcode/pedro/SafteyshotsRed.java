@@ -20,10 +20,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
-
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
-@Autonomous(name = "safteyshots", group = "Autonomous")
+@Autonomous(name = "safteyshotsred", group = "Autonomous")
 public class SafteyshotsRed extends LinearOpMode {
 
     private Follower follower;

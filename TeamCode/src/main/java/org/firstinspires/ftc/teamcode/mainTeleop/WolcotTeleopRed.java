@@ -54,7 +54,7 @@ public class WolcotTeleopRed extends OpMode {
         pollenGate = new ServoEx(hardwareMap, "pollenGate");
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheelNectar.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        PIDFCoefficients c = new PIDFCoefficients(170.2012, 0, .1, 13);
+        PIDFCoefficients c = new PIDFCoefficients(120.2012, 0, .1, 13.1);
         PIDFCoefficients trialPIDF = new PIDFCoefficients(c.p, c.i, c.d, c.f);
         // PIDFCoefficients nectarPIDF = new PIDFCoefficients(.1, .2, .001, 12);
 // p is 10 i maybe 0 d 0.001
@@ -142,10 +142,10 @@ public class WolcotTeleopRed extends OpMode {
         PIDFCoefficients c = flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
 
         if (gamepad2.dpadUpWasPressed()){
-            c.p += .1;
+            c.p += 1.0;
         }
         if (gamepad2.dpadDownWasPressed()){
-            c.p-= .1;
+            c.p-= 1.0;
         }
         if(gamepad2.dpadRightWasPressed()){
             c.f+=.1;
